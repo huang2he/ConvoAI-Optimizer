@@ -12,6 +12,8 @@ from collections import Counter
 
 ENGINE = Path(__file__).resolve().parents[2] / "optimizer-loop-runner" / "scripts"
 sys.path.insert(0, str(ENGINE))
+for skill in ("the-first-prompt", "reframe-after-rounds"):
+    sys.path.insert(0, str(ENGINE.parents[1] / skill / "scripts"))
 MODES = dict(
     first="the-first-prompt",
     diagnose="optimizer-loop-runner",
@@ -101,23 +103,10 @@ def route(r):
     if mode == "diagnose" and policy == "allow":
         policy = "review"
     if mode == "reframe" and policy == "allow":
-        triggers = r.get("triggers", [])
-        if not triggers:
+        from reframe_checks import supports_rewrite
+
+        if not supports_rewrite(r, fields, need):
             policy = "review"
-        for t in triggers:
-            fields(t, "type evidence impact")
-            need(
-                t["type"] in ("duplicate", "conflict", "growth"),
-                "version count cannot trigger rewrite",
-            )
-            if t["type"] == "growth":
-                fields(t, "behavior_delta")
-                need(t["before"] > 0 and t["after"] > t["before"], "no measured growth")
-            else:
-                need(
-                    isinstance(t["locations"], list) and len(set(t["locations"])) > 1,
-                    "cite both locations",
-                )
     return dict(
         template=select(r)[0] if mode == "first" else "preserve",
         skill=MODES[mode],
@@ -307,13 +296,9 @@ def inputs(r):
             for f in files:
                 need(Path(f).read_text().strip(), "empty input " + f)
         else:
-            fields(r, "regression_ids")
-            need(
-                set(r["regression_ids"]) <= single(suite).keys(),
-                "historical cases missing",
-            )
-            if "headings" in r:
-                fields(r, "framework_authorization")
+            from reframe_checks import check_history
+
+            check_history(r, single(suite).keys(), fields, need)
     if mode != "first":
         for c in suite:
             need(
@@ -358,7 +343,6 @@ def check(r, path):
             "unknown writing_mode",
         )
         if r.get("writing_mode") == "dual":
-            sys.path.insert(0, str(ENGINE.parents[1] / "the-first-prompt/scripts"))
             from first_prompt import merge
 
             need(merge() == read("merge.json"), "stale merge record")

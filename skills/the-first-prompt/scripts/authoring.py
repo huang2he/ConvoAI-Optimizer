@@ -45,7 +45,7 @@ def select(r):
     if scene == "sales":
         need(r.get("conversion_evidence", "").strip(), "cite the conversion goal")
     name = "sales" if scene == "sales" else "general"
-    assets = Path(__file__).resolve().parents[2] / "the-first-prompt" / "assets"
+    assets = Path(__file__).resolve().parents[1] / "assets"
     return name, assets / f"{name}.md"
 
 

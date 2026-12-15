@@ -13,8 +13,8 @@ from pathlib import Path
 from demo import ROOT, OPT, Seat, ThreadingHTTPServer
 
 sys.path.insert(0, str(OPT.parent))
-import authoring
 import optimizer
+import authoring
 
 
 class WholeDraft(unittest.TestCase):

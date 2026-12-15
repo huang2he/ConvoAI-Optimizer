@@ -125,7 +125,7 @@ class Host(unittest.TestCase):
 
     def test_map(self):
         with tempfile.TemporaryDirectory() as d, chdir(d):
-            text = (S / "the-first-prompt/SKILL.md").read_text()
+            text = (S / "the-first-prompt/references/map.md").read_text()
             examples = [block.split("```")[0] for block in text.split("```json")[1:]]
             for name, value in zip(["calls.json", "blueprint.json"], examples):
                 Path(name).write_text(value)

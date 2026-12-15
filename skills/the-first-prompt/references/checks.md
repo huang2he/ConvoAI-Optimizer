@@ -22,3 +22,9 @@
 用七类 capability 标识 direct_progress、speaker_target、asr_ambiguity、semantic_ambiguity、implausible_value、nonliteral_intent、critical_confirmation。自定框架只验实际章节的锚点，不硬插入第二模块。走查字段为 id、capability、context、user_text、expected_action、expected_state、prompt_anchor、result、reason。not_applicable 另列 evidence_ids。
 
 运行 check。按选定结构检查标题、锚点、证据与覆盖。程序不能保证事实判断正确，仍须人工或宿主逐轮阅读。静态检查完成时生成 candidate.json，解析后 content 与正文逐字一致。test 仅单轮冒烟。缺验证保留草稿和缺口，绝不能标已完成正式回放。
+
+## 选模版与合稿文件
+
+通用模版取 general.md 第五章的七个标题。销售模版取 sales.md 的八个标题。只按已确认事实写权益、费用、限制和号码来源。客户做决定之前说明重要条件。被问是否 AI 时如实回答，明确要求停止就停止。没有平台事件或权限时不许虚构回拨、代办或计时能力。
+
+单稿默认 writing_mode=single。双稿在 request.json 中设置 writing_mode=dual 和 authors 两个作者标识。分别保存 host.md、peer.md、candidate.md。按章节顺序写 decisions.json，每项包含 module、take（host、peer、combine 或 same）、host_anchor、peer_anchor、final_anchor 和 reason。每段引用要能回到对应稿件的同一章。运行 `"$PY" "$S/the-first-prompt/scripts/first_prompt.py" merge` 后再 check。正文变化就重新合稿并保存新记录。

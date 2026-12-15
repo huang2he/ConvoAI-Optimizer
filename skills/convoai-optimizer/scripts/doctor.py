@@ -12,6 +12,7 @@ import plan
 import importlib
 
 for module in (
+    "reframe_checks",
     "reapo",
     "editor",
     "bridge",

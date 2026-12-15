@@ -24,6 +24,9 @@ class Bundle(unittest.TestCase):
 
     def test_first_entry(self):
         entry = (S / plan.FIRST / "SKILL.md").read_text()
+        instructions = entry + "".join(
+            f.read_text() for f in (S / plan.FIRST / "playbooks").glob("*.md")
+        )
         for name in (
             "voice-project",
             "voice-recording-research",
@@ -34,7 +37,7 @@ class Bundle(unittest.TestCase):
             "voice-prompt-authoring",
             "voice-prompt-release",
         ):
-            self.assertIn(name, entry)
+            self.assertIn(name, instructions)
         for goal, scene, key, label in [
             ("conversion", "sales", "sales", "销售模版"),
             ("service", "general", "general", "通用模版"),
@@ -76,6 +79,32 @@ class Bundle(unittest.TestCase):
                 for dest in re.findall(r"\]\(([^)]+)\)", doc.read_text()):
                     if not dest.startswith(("http", "#")):
                         self.assertTrue((doc.parent / dest).exists(), str(doc) + dest)
+
+    def test_skill_routes(self):
+        # Every task-specific guide must be reachable from a skill entry.
+        pending = [
+            S / name / "SKILL.md"
+            for name in (plan.FIRST, plan.LOOP, plan.FRAME, "convoai-optimizer")
+        ]
+        visited = set()
+        while pending:
+            doc = pending.pop().resolve()
+            if doc in visited:
+                continue
+            visited.add(doc)
+            for link in re.findall(r"\]\(([^)]+)\)", doc.read_text()):
+                if link.endswith(".md") and not link.startswith("http"):
+                    pending.append(doc.parent / link)
+        for guide in S.glob("*/playbooks/*.md"):
+            self.assertIn(guide.resolve(), visited)
+        for entry in S.glob("*/SKILL.md"):
+            if entry.parent.name in (
+                plan.FIRST,
+                plan.LOOP,
+                plan.FRAME,
+                "convoai-optimizer",
+            ):
+                self.assertNotIn("```json", entry.read_text())
 
     def test_reframe(self):
         with tempfile.TemporaryDirectory() as d:
