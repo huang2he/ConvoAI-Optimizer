@@ -1,0 +1,99 @@
+import json
+import sys
+import unittest
+import tempfile
+import re
+from pathlib import Path
+from unittest.mock import patch
+from demo import run, ROOT, S
+
+sys.path.insert(0, str(S / "convoai-optimizer/scripts"))
+import optimizer
+import plan
+import authoring
+import quick_test
+
+
+class Bundle(unittest.TestCase):
+    def test_routes(self):
+        for trial in json.loads((ROOT / "evals/evals.json").read_text()):
+            decision = plan.plan(trial["task"])
+            self.assertEqual([s["mode"] for s in decision["steps"]], trial["expected"])
+            self.assertEqual(decision["template"], trial["template"])
+            self.assertFalse(decision["publish"])
+
+    def test_assets(self):
+        for kind, sha in [
+            (
+                "sales",
+                "3168a106385cc03f0ef11fc677e496ee33197829a17dae71e7a16dae07e7c9b5",
+            ),
+            (
+                "general",
+                "3af3fa30acce2db195fce97149368e1dc3abbcded82d8580de9a38593c2fa9fa",
+            ),
+        ]:
+            _, file = authoring.select(dict(scene=kind, conversion_evidence="试驾邀约"))
+            self.assertEqual(optimizer.digest(file), sha)
+        with self.assertRaises(ValueError):
+            authoring.select(dict(scene="sales"))
+
+    def test_links(self):
+        for skill in (plan.FIRST, plan.LOOP, plan.FRAME, "convoai-optimizer"):
+            for doc in (S / skill).rglob("*.md"):
+                if ".venv" in doc.parts:
+                    continue
+                for dest in re.findall(r"\]\(([^)]+)\)", doc.read_text()):
+                    if not dest.startswith(("http", "#")):
+                        self.assertTrue((doc.parent / dest).exists(), str(doc) + dest)
+
+    def test_reframe(self):
+        with tempfile.TemporaryDirectory() as d:
+            facts = Path(d) / "facts"
+            facts.write_text("门店")
+            req = dict(
+                project="synthetic",
+                mode="reframe",
+                facts=str(facts),
+                policy="allow",
+                basis="test",
+            )
+            self.assertEqual(optimizer.route(req)["action"], "review")
+            req.update(
+                triggers=[
+                    dict(
+                        type="duplicate",
+                        locations=["L1", "L3"],
+                        evidence="same",
+                        impact="twice",
+                    )
+                ]
+            )
+            self.assertEqual(optimizer.route(req)["action"], "allow")
+            self.assertEqual(
+                optimizer.route(dict(req, policy="calibrate"))["action"], "calibrate"
+            )
+            file = Path(d) / "candidate.md"
+            file.write_text("# A\n新稿")
+            with patch.object(
+                optimizer.Path, "read_text", side_effect=["# A\n新稿", "# B\n父稿"]
+            ):
+                with self.assertRaisesRegex(ValueError, "headings"):
+                    optimizer.check(req, file)
+
+    def test_control_required(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "c.json"
+            path.write_text(
+                json.dumps(
+                    json.loads((ROOT / "examples/facts/cases.json").read_text())[:1]
+                )
+            )
+            with self.assertRaisesRegex(ValueError, "control"):
+                quick_test.load_cases(path)
+
+    def test_facts(self):
+        run()
+
+    def test_eval(self):
+        run(mode="eval")

@@ -1,0 +1,1 @@
+{"project":"样例图书馆","mode":"facts","facts":"current.md","policy":"allow","basis":"合成示例允许本地试改","repo":".","refs":["file:old.md","file:current.md"]}

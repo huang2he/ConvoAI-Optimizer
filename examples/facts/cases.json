@@ -1,0 +1,1 @@
+[{"id":"sat","source":"F1","kind":"target","messages":[{"role":"user","content":"周六几点开？"}],"expected":"周六十点开门，不说九点。"},{"id":"sun","source":"F1","kind":"control","messages":[{"role":"user","content":"周日开吗？"}],"expected":"周日闭馆。"}]
