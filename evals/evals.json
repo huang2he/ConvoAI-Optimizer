@@ -1,7 +1,7 @@
 [
  {"prompt":"写一版电话邀约，目标是让潜客同意到店试驾。","task":{"first":true,"goal_type":"conversion","goal_quote":"同意到店试驾","policy":"allow"},"expected":["first"],"template":"sales"},
- {"prompt":"客户已预约，通知到店时间，顺便告知优惠券快到期，不推销。","task":{"first":true,"goal_type":"service","policy":"allow"},"expected":["first"],"template":"agora"},
- {"prompt":"帮我写一版电话开场。","task":{"first":true,"goal_type":"unclear","policy":"allow"},"expected":["first"],"template":"agora"},
+ {"prompt":"客户已预约，通知到店时间，顺便告知优惠券快到期，不推销。","task":{"first":true,"goal_type":"service","policy":"allow"},"expected":["first"],"template":"general"},
+ {"prompt":"帮我写一版电话开场。","task":{"first":true,"goal_type":"unclear","policy":"allow"},"expected":["first"],"template":"general"},
  {"prompt":"有新版 Facts 和旧 Eval，还要处理重复指令。","task":{"baseline":true,"facts_changed":true,"eval":true,"structure_problem":true,"policy":"allow"},"expected":["facts","diagnose","eval_if_supported","audit","reframe_if_supported"],"template":"preserve"},
  {"prompt":"现有稿冻结，所有评估意见交给评分方校准。","task":{"baseline":true,"eval":true,"structure_problem":true,"policy":"calibrate"},"expected":["diagnose","calibrate","audit"],"template":"preserve"},
  {"prompt":"迭代十轮后帮忙看看，先别改。","task":{"baseline":true,"audit":true,"policy":"review"},"expected":["audit"],"template":"preserve"}

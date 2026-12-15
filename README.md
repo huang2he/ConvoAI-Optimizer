@@ -26,13 +26,13 @@ python3 install.py
 | 根据评估结果和客户反馈修复重复问答 | [optimizer-loop-runner](skills/optimizer-loop-runner/SKILL.md) | 逐项归因、修订稿或不改理由、新旧快测 |
 | 已经改了十几轮，先审计冲突和重复 | [reframe-after-rounds](skills/reframe-after-rounds/SKILL.md) | 审计、授权后的重构稿、历史行为回归 |
 
-- **选模板**。明确要促成购买、续购、试用或获取销售线索，用 [Gemini 销售框架](skills/the-first-prompt/assets/gemini-sales.md)。一般服务、已约提醒、售后或目的不清，用 [Agora Meta-Prompt v2.4](skills/the-first-prompt/assets/agora-v2.4.md)。模板名称不绑定模型。两份源文件保留原文，实际写稿遵循项目事实、身份透明、客户停止要求和重要条件提前披露。
+- **选模版**。明确要促成购买、续购、试用或获取销售线索，用 [销售模版](skills/the-first-prompt/assets/sales.md)。一般服务、已约提醒、售后或目的不清，用 [通用模版](skills/the-first-prompt/assets/general.md)。模版名称不绑定模型。两份源文件保留原文，实际写稿遵循项目事实、身份透明、客户停止要求和重要条件提前披露。
 - **保留历史**。已有稿保留一级标题、变量和必说句。全稿重构需要明确证据和允许改写的范围。需要切换框架时写明授权。
 - **组合任务**。[入口](skills/convoai-optimizer/SKILL.md)按[组合流程](skills/convoai-optimizer/playbooks/combine.md)组织调用。宿主理解自然语言，脚本核对路由、引用和测试记录。仅校准项目保留原稿，错误和未知判定继续待核。
 
 ## 首稿如何生成
 
-[Playbook 01](skills/the-first-prompt/references/playbook-01.md) 从最早缺少的证据继续。有人确认过的话术地图可直接进入写作。
+[the-first-prompt](skills/the-first-prompt/SKILL.md) 直接从已有证据开始。有录音就研究相邻话轮，只有 SOP 就从业务确认和流程设计开始。已确认的话术地图仍适用时直接选模版写稿。
 
 ```text
 the-first-prompt
@@ -42,11 +42,11 @@ the-first-prompt
 ├── voice-flow-design          最短路径、分支和退出
 ├── voice-wording-extraction   整轮原话、槽位还原
 ├── voice-wording-map          目标、话题、流程的 HTML 和 JSON
-├── voice-prompt-authoring     模板选择、STE、ASR、宿主单稿或独立双稿合并
+├── voice-prompt-authoring     模版选择、STE、ASR、宿主单稿或独立双稿合并
 └── voice-prompt-release       回放、修订、验收、统一交接
 ```
 
-[原生路径](skills/the-first-prompt/references/agora.md)复用已安装的 Agora 工具与凭据。独立路径由宿主研究脱敏转写、确认业务、组织地图和写稿。随包脚本负责标杆排序、路径校验、原话还原、地图导出、逐模块合稿校验、[双模式回放](skills/the-first-prompt/references/replay.md)与[统一交接](skills/convoai-optimizer/references/contracts.md)。语音转写需要获准的转写能力。原生 BGE 与 BERTopic 聚类、Gemini 原生双稿和 Studio 发布需相应工具及授权。独立路径可以用其他真实第二作者，单稿和双稿分开标注。
+[可选工具接入](skills/the-first-prompt/references/agora.md)复用已安装的 Agora 工具与凭据。默认由宿主研究脱敏转写、确认业务、组织地图和写稿。随包脚本负责标杆排序、路径校验、原话还原、地图导出、逐模块合稿校验、[双模式回放](skills/the-first-prompt/references/replay.md)与[统一交接](skills/convoai-optimizer/references/contracts.md)。语音转写需要获准的转写能力。原生 BGE 与 BERTopic 聚类、Gemini 原生双稿和 Studio 发布需相应工具及授权。独立路径可以用其他真实第二作者，单稿和双稿分开标注。
 
 ## 模型与数据
 
@@ -58,7 +58,7 @@ the-first-prompt
 
 ## 验证安装
 
-在仓库根目录执行下列离线测试。模型和坐席均为测试替身，不消费模型额度。测试覆盖两种模板、混合路由、Eval 与 Facts 改写、保留标题、对照用例、重构和组合回归。
+在仓库根目录执行下列离线测试。模型和坐席均为测试替身，不消费模型额度。测试覆盖两种模版、混合路由、Eval 与 Facts 改写、保留标题、对照用例、重构和组合回归。
 
 ```sh
 S="${CONVOAI_SKILLS_DIR:-$HOME/.agents/skills}"

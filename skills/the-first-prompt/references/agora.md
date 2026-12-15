@@ -1,12 +1,12 @@
-# Playbook 01 的原生执行路径
+# 可选工具接入
 
-通过 `"$PY" "$S/the-first-prompt/scripts/playbook.py" native` 定位实际工具。不可用时进入[独立路径](playbook-01.md)。原生七模块检查器只用于匹配的通用稿。Gemini 八模块与自定义标题保留原结构，采用独立合稿和检查。
+通过 `"$PY" "$S/the-first-prompt/scripts/first_prompt.py" native` 定位实际工具。不可用时进入[首稿流程](../SKILL.md)。原生七模块检查器只用于匹配的通用稿。销售模版八模块与自定义标题保留原结构，采用独立合稿和检查。
 
 ## 选择起点
 
 先确认目标。要第一份可测稿，完成双稿合并、内容检查和可执行测试包即可标记 candidate。要第一份实际可用版本，继续首版内部修订循环、正式评估和项目的人工准出。已经给出确认材料的项目复用同批证据，从最早缺失环节继续。不得为了满足阶段名称重复访谈、伪造确认或新建同名项目。
 
-Agora 安装根 A 取 AGORA_SKILLS_HOME，未指定时为 ~/.agents/skills。以下路径均相对于 A，进入目录后按真实安装位置解析其相对路径。打开 agora-harness-stack/SKILL.md 和 agora-harness-stack/playbooks/01-recordings-to-voice-prompt.md。项目设置前按 setup-agora-harness-stack/SKILL.md 检查 status，核对绑定。只做本地材料写作不连接无关 Studio。项目正式模式复用原仓库对象、scope、run、版本和凭据，不用本地替身绕过原检查。
+Agora 安装根 A 取 AGORA_SKILLS_HOME，未指定时为 ~/.agents/skills。以下路径均相对于 A，进入目录后按真实安装位置解析其相对路径。项目设置前按 setup-agora-harness-stack/SKILL.md 检查 status，核对绑定。只做本地材料写作不连接无关 Studio。项目正式模式复用原仓库对象、scope、run、版本和凭据，不用本地替身绕过原检查。
 
 ## 必读的写作原文
 
@@ -14,7 +14,7 @@ Agora 安装根 A 取 AGORA_SKILLS_HOME，未指定时为 ~/.agents/skills。以
 2. voice-prompt-authoring/references/asr-input-v1.md、input-quality.md、sales-framework-adoption.md、ste-zh-review.md。分别落实输入语义、七项走查、客户价值和明确指令。无需营销的项目只取相关规则。
 3. voice-prompt-authoring/references/双稿合并.md、voice-project/references/first-replay.md 及 voice-prompt-release/references/content-quality.md。读取实际协议和命令。原生项目用原检查器。找不到安装时按本包 writing.md 完成可用的本地部分，列明未执行的原生步骤。
 
-## 按 Playbook 01 逐节点恢复
+## 复用外部工程的既有记录
 
 | 节点与入口 | 实际动作 | 可以往下走的证据 |
 |---|---|---|

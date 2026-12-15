@@ -22,6 +22,36 @@ class Bundle(unittest.TestCase):
             self.assertEqual(decision["template"], trial["template"])
             self.assertFalse(decision["publish"])
 
+    def test_first_entry(self):
+        entry = (S / plan.FIRST / "SKILL.md").read_text()
+        for name in (
+            "voice-project",
+            "voice-recording-research",
+            "voice-business-grill",
+            "voice-flow-design",
+            "voice-wording-extraction",
+            "voice-wording-map",
+            "voice-prompt-authoring",
+            "voice-prompt-release",
+        ):
+            self.assertIn(name, entry)
+        for goal, scene, key, label in [
+            ("conversion", "sales", "sales", "销售模版"),
+            ("service", "general", "general", "通用模版"),
+            ("unclear", "unclear", "general", "通用模版"),
+        ]:
+            task = dict(
+                policy="allow", first=True, goal_type=goal, goal_quote="试驾邀约"
+            )
+            result = plan.plan(task)
+            chosen, path = authoring.select(
+                dict(scene=scene, conversion_evidence=task["goal_quote"])
+            )
+            self.assertEqual(result["template"], key)
+            self.assertEqual(chosen, key)
+            self.assertEqual(path.name, key + ".md")
+            self.assertIn(f"[{label}](assets/{path.name})", entry)
+
     def test_assets(self):
         for kind, sha in [
             (

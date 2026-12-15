@@ -13,7 +13,7 @@ from demo import ROOT, S, OPT, Seat, ThreadingHTTPServer
 sys.path.insert(0, str(OPT.parent))
 sys.path.insert(0, str(S / "the-first-prompt/scripts"))
 import replay
-import playbook
+import first_prompt
 import validate_handoff
 
 
@@ -125,18 +125,18 @@ class Host(unittest.TestCase):
 
     def test_map(self):
         with tempfile.TemporaryDirectory() as d, chdir(d):
-            text = (S / "the-first-prompt/references/playbook-01.md").read_text()
+            text = (S / "the-first-prompt/SKILL.md").read_text()
             examples = [block.split("```")[0] for block in text.split("```json")[1:]]
             for name, value in zip(["calls.json", "blueprint.json"], examples):
                 Path(name).write_text(value)
-            playbook.rank()
-            playbook.build()
+            first_prompt.rank()
+            first_prompt.build()
             self.assertTrue(Path("map.html").exists())
-            data = playbook.read("blueprint.json")
+            data = first_prompt.read("blueprint.json")
             data["flow"][0]["cards"][0]["slots"]["时间"] = "八点"
             Path("blueprint.json").write_text(json.dumps(data))
             with self.assertRaisesRegex(ValueError, "mismatch"):
-                playbook.build()
+                first_prompt.build()
 
     def test_merge(self):
         with tempfile.TemporaryDirectory() as d, chdir(d):
@@ -149,10 +149,10 @@ class Host(unittest.TestCase):
             Path("decisions.json").write_text(
                 '[{"module":"A","take":"combine","reason":"测试","host_anchor":"甲","peer_anchor":"乙","final_anchor":"丙"}]'
             )
-            self.assertEqual(len(playbook.merge()), 5)
+            self.assertEqual(len(first_prompt.merge()), 5)
             Path("peer.md").write_text("# A\n不同")
             with self.assertRaises(ValueError):
-                playbook.merge()
+                first_prompt.merge()
 
     def test_handoff(self):
         row = dict(

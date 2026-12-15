@@ -1,4 +1,4 @@
-"""Offline checks for the portable Playbook 01 path. No model calls."""
+"""First prompt checks for transcripts, maps and drafts. No model calls."""
 
 import argparse
 import hashlib
@@ -179,7 +179,6 @@ if __name__ == "__main__":
             os.environ.get("AGORA_SKILLS_HOME", Path.home() / ".agents/skills")
         ).expanduser()
         for rel in [
-            "agora-harness-stack/playbooks/01-recordings-to-voice-prompt.md",
             "voice-project/SKILL.md",
             "voice-recording-research/SKILL.md",
             "voice-business-grill/SKILL.md",

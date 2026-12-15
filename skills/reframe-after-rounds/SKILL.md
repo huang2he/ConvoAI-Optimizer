@@ -13,7 +13,7 @@ description: 对多轮优化后的坐席 Prompt 做结构审计，发现重复�
 - 完整产物为 `audit、prompt、behavior_map、cases、regression、changelog`。审计报告、重构稿、逐项新旧位置、完整测试集、回归结果与差异。报告含长度、合并依据、冲突裁定、未触发分支和退化。
 - 无触发证据止于审计。未完成整套回归不能下保真结论。正式多轮证据交人复核。
 
-若明确要求换框架，读取[首稿的选模规则](../the-first-prompt/SKILL.md)和所选模板，将换框架授权与审计证据分别记录。保留原稿的业务决策。
+若明确要求换框架，读取[首稿的选模规则](../the-first-prompt/SKILL.md)和所选模版，将换框架授权与审计证据分别记录。保留原稿的业务决策。
 
 按 [共同约定](../convoai-optimizer/references/protocol.md) 用 reframe。版本号、字数和增长率只提醒审阅。用户只要求分析时止于审计。
 

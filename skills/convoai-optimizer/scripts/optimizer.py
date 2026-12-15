@@ -297,7 +297,7 @@ def inputs(r):
                     "framework differs from selected template",
                 )
                 need(
-                    headings(template.read_text())[1 if name == "agora" else 0 :]
+                    headings(template.read_text())[1 if name == "general" else 0 :]
                     == r["headings"],
                     "use selected headings",
                 )
@@ -359,7 +359,7 @@ def check(r, path):
         )
         if r.get("writing_mode") == "dual":
             sys.path.insert(0, str(ENGINE.parents[1] / "the-first-prompt/scripts"))
-            from playbook import merge
+            from first_prompt import merge
 
             need(merge() == read("merge.json"), "stale merge record")
         result["authoring"] = check_draft(r, text)

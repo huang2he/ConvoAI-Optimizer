@@ -54,7 +54,7 @@ def plan(task):
         template = (
             "custom"
             if task.get("framework_authorization")
-            else ("sales" if goals == "conversion" else "agora")
+            else ("sales" if goals == "conversion" else "general")
         )
     return dict(
         steps=steps,

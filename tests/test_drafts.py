@@ -103,7 +103,7 @@ class WholeDraft(unittest.TestCase):
                 r.update(
                     framework=str(template),
                     headings=optimizer.headings(template.read_text())[
-                        int(name == "agora") :
+                        int(name == "general") :
                     ],
                 )
                 text = "\n".join(

@@ -4,7 +4,7 @@
 
 ## 冻结
 
-按 [本地执行手册](../../convoai-optimizer/references/execution.md) 建立本地工作目录。request.json 增加 map、framework、style 的路径和 headings、variables 数组。scene 取 sales、general 或 unclear。明确销售时附 conversion_evidence 目标原话。framework 指向包内对应模板原文件。自定结构附 framework_authorization。框架与写作模式来自用户或记录明确来源的项目默认。可选 materials 是证据代号到本地文本文件的映射。topic_ids 填已确认地图的完整话题 ID。没有独立话题目录时按行为 ID 跟踪覆盖。长告知例外 notice_exceptions 须提供 module、text、reason、evidence_ids，核实逐字依据。保全原始材料，脚本用可读文本副本。
+按 [本地执行手册](../../convoai-optimizer/references/execution.md) 建立本地工作目录。request.json 增加 map、framework、style 的路径和 headings、variables 数组。scene 取 sales、general 或 unclear。明确销售时附 conversion_evidence 目标原话。framework 指向包内对应模版原文件。自定结构附 framework_authorization。框架与写作模式来自用户或记录明确来源的项目默认。可选 materials 是证据代号到本地文本文件的映射。topic_ids 填已确认地图的完整话题 ID。没有独立话题目录时按行为 ID 跟踪覆盖。长告知例外 notice_exceptions 须提供 module、text、reason、evidence_ids，核实逐字依据。保全原始材料，脚本用可读文本副本。
 
 运行 freeze 前完成 behaviors.json 和 cases.json。每个行为绑定目标证据，加入最容易误判的邻近情况。留出题目与作者输入分离。生成 candidate.md 后填 mapping.json，准备 authoring-review.json。
 

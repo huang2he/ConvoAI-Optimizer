@@ -44,12 +44,9 @@ def select(r):
     need(scene in ("sales", "general", "unclear"), "unknown scene")
     if scene == "sales":
         need(r.get("conversion_evidence", "").strip(), "cite the conversion goal")
-    name, file = (
-        ("sales", "gemini-sales.md") if scene == "sales" else ("agora", "agora-v2.4.md")
-    )
-    return name, Path(__file__).resolve().parents[
-        2
-    ] / "the-first-prompt" / "assets" / file
+    name = "sales" if scene == "sales" else "general"
+    assets = Path(__file__).resolve().parents[2] / "the-first-prompt" / "assets"
+    return name, assets / f"{name}.md"
 
 
 def review(r, text, record):
