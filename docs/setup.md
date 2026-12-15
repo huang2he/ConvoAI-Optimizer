@@ -1,5 +1,7 @@
 # 安装和测试
 
+[安装命令](guide/01-start.md) · [客户端适配](harness/README.md) · [文档目录](README.md)
+
 默认安装到 `~/.agents/skills`。指定其他位置用 `python3 install.py --target /path/to/skills`。安装器保留四个相邻目录，配置锁定的 Python 3.12 环境并自检。首次需要联网。已有同名目录时安全退出，可把新版本安装到隔离的项目目录。宿主支持 Skill 发现时选择 convoai-optimizer，其他宿主直接读取安装目录中的 [convoai-optimizer/SKILL.md](../skills/convoai-optimizer/SKILL.md)，把 CONVOAI_SKILLS_DIR 指向这四个目录的父目录。
 
 [可选工具接入](../skills/the-first-prompt/references/agora.md)复用已安装的 Agora 工具与凭据。默认由宿主研究脱敏转写、确认业务、组织地图和写稿。随包脚本负责标杆排序、路径校验、原话还原、地图导出、逐模块合稿校验、[双模式回放](../skills/the-first-prompt/references/replay.md)与[统一交接](../skills/convoai-optimizer/references/contracts.md)。语音转写需要获准的转写能力。原生 BGE 与 BERTopic 聚类、Gemini 原生双稿和 Studio 发布需相应工具及授权。独立路径可以用其他真实第二作者，单稿和双稿分开标注。

@@ -1,5 +1,7 @@
 # ConvoAI-Optimizer
 
+[使用指南](docs/guide/README.md) · [试一道业务选择题](docs/guide/02-interactions.md) · [客户端适配](docs/harness/README.md) · [全部文档](docs/README.md)
+
 给它几通电话，它能帮你写第一版坐席 Prompt。给它一条差评，它会回到那一轮，查清是坐席答错了，还是评分标准有问题。
 
 先试试这样说。
