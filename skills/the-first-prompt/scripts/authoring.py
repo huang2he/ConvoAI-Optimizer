@@ -4,15 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 
-HEADINGS = [
-    "角色与输出",
-    "输入判断与关键事实确认",
-    "全局对话规则",
-    "业务事实与边界",
-    "主干对话流程",
-    "常见顾虑与异常",
-    "本次资料",
-]
+from prompt_structure import blocks
+
 SEMANTICS = (
     "object_consistency",
     "conditions_boundaries",
@@ -52,8 +45,15 @@ def select(r):
 def review(r, text, record):
     configured, _ = select(r)
     need("待补充" not in text and "【" not in text, "resolve writing placeholders")
-    for section in text.split("\n# "):
-        need(section.partition("\n")[2].strip(), "empty section")
+    if configured == "general":
+        need(list(blocks(text)) == r["headings"], "general module order")
+        need(
+            "〔" not in text and "〕" not in text,
+            "resolve general template placeholders",
+        )
+    else:
+        for section in text.split("\n# "):
+            need(section.partition("\n")[2].strip(), "empty section")
     need(
         record["prompt_sha256"] == hashlib.sha256(text.encode()).hexdigest(),
         "review belongs to another draft",

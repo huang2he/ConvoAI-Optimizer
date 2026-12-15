@@ -1,6 +1,6 @@
 # 可选工具接入
 
-通过 `"$PY" "$S/the-first-prompt/scripts/first_prompt.py" native` 定位实际工具。不可用时进入[首稿流程](../SKILL.md)。原生七模块检查器只用于匹配的通用稿。销售模版八模块与自定义标题保留原结构，采用独立合稿和检查。
+通过 `"$PY" "$S/the-first-prompt/scripts/first_prompt.py" native` 定位实际工具。不可用时进入[首稿流程](../SKILL.md)。本页的原生七模块写稿和验收只适用于用户明确指定的旧版工程。默认通用稿用[六个中文标签](../assets/general.md)，销售稿用八个一级标题。两者可沿用已有业务材料，合稿和验收使用本包脚本。
 
 ## 选择起点
 

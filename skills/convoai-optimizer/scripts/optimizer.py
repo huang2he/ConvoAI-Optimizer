@@ -199,7 +199,9 @@ def diagnose():
 
 
 def headings(text):
-    return [m[1].rstrip() for m in re.finditer(r"^#[ \t]+(.+)$", text, re.M)]
+    from prompt_structure import headings as read_headings
+
+    return read_headings(text)
 
 
 def variables(text):
@@ -285,11 +287,15 @@ def inputs(r):
                     digest(r["framework"]) == digest(template),
                     "framework differs from selected template",
                 )
-                need(
-                    headings(template.read_text())[1 if name == "general" else 0 :]
-                    == r["headings"],
-                    "use selected headings",
-                )
+                from prompt_structure import validate_order, template_headings
+
+                if name == "general":
+                    validate_order(r["headings"])
+                else:
+                    need(
+                        template_headings(name, template.read_text()) == r["headings"],
+                        "use selected headings",
+                    )
             need(isinstance(r.get("variables"), list), "declare variables, [] if none")
             files += [r["map"], r["framework"], r["style"]]
             files.extend(r.get("materials", {}).values())
@@ -316,7 +322,11 @@ def check(r, path):
         expected, tokens = r["headings"], set(r["variables"])
     else:
         base = Path("baseline.md").read_text()
+        from prompt_structure import is_general
+
         expected, tokens = headings(base), variables(base)
+        if not (mode == "reframe" and "headings" in r):
+            need(is_general(base) == is_general(text), "top-level format changed")
         if mode == "reframe" and "headings" in r:
             expected = r["headings"]
         need(text != base, "unchanged")

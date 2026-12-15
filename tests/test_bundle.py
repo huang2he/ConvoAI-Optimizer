@@ -63,7 +63,7 @@ class Bundle(unittest.TestCase):
             ),
             (
                 "general",
-                "3af3fa30acce2db195fce97149368e1dc3abbcded82d8580de9a38593c2fa9fa",
+                "7e402d5497eb7fafc12f39a453aa73a29ebe1a814cfbf4206f5f6116e703f821",
             ),
         ]:
             _, file = authoring.select(dict(scene=kind, conversion_evidence="试驾邀约"))

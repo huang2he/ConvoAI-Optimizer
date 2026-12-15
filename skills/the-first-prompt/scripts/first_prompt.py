@@ -136,7 +136,12 @@ def build():
 
 
 def sections(path):
-    chunks = re.split(r"^# +(.+?) *$", Path(path).read_text(), flags=re.M)
+    from prompt_structure import is_general, blocks
+
+    text = Path(path).read_text()
+    if is_general(text):
+        return blocks(text)
+    chunks = re.split(r"^# +(.+?) *$", text, flags=re.M)
     result = dict(zip(chunks[1::2], chunks[2::2]))
     need(result and len(result) == len(chunks) // 2, "missing or duplicate module")
     return result

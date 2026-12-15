@@ -15,6 +15,7 @@ from demo import ROOT, OPT, Seat, ThreadingHTTPServer
 sys.path.insert(0, str(OPT.parent))
 import optimizer
 import authoring
+from prompt_structure import template_headings
 
 
 class WholeDraft(unittest.TestCase):
@@ -102,13 +103,18 @@ class WholeDraft(unittest.TestCase):
                 name, template = authoring.select(r)
                 r.update(
                     framework=str(template),
-                    headings=optimizer.headings(template.read_text())[
-                        int(name == "general") :
-                    ],
+                    headings=template_headings(name, template.read_text()),
                 )
-                text = "\n".join(
-                    "# " + h + "\n周六十点开门，周日闭馆。" for h in r["headings"]
-                )
+                if name == "general":
+                    r["headings"].insert(2, "上下文")
+                    text = "\n".join(
+                        f"<{h}>\n周六十点开门，周日闭馆。\n</{h}>"
+                        for h in r["headings"]
+                    )
+                else:
+                    text = "\n".join(
+                        "# " + h + "\n周六十点开门，周日闭馆。" for h in r["headings"]
+                    )
             save("request.json", r)
             save("behaviors.json", [behavior])
             call("route")

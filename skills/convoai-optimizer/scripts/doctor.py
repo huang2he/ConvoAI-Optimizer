@@ -8,6 +8,7 @@ root = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import optimizer
 import authoring
+from prompt_structure import template_headings
 import plan
 import importlib
 
@@ -23,10 +24,10 @@ for module in (
 ):
     importlib.import_module(module)
 
-for scene, count in [("sales", 8), ("general", 7)]:
+for scene, count in [("sales", 8), ("general", 6)]:
     name, path = authoring.select(dict(scene=scene, conversion_evidence="demo"))
-    titles = optimizer.headings(path.read_text())
-    if len(titles) != (count + (name == "general")):
+    titles = template_headings(name,path.read_text())
+    if len(titles) != count:
         raise ValueError("Template error: " + name)
 for skill in (plan.FIRST, plan.LOOP, plan.FRAME, "convoai-optimizer"):
     if not (root / skill / "SKILL.md").is_file():

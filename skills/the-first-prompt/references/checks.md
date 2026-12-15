@@ -25,6 +25,6 @@
 
 ## 选模版与合稿文件
 
-通用模版取 general.md 第五章的七个标题。销售模版取 sales.md 的八个标题。只按已确认事实写权益、费用、限制和号码来源。客户做决定之前说明重要条件。被问是否 AI 时如实回答，明确要求停止就停止。没有平台事件或权限时不许虚构回拨、代办或计时能力。
+通用模版按 [general.md](../assets/general.md) 的骨架写，headings 填实际模块名数组 `["角色","任务","沟通逻辑","知识库","规则限制","开始"]`。需要可选模块时把名称插在任务之后。双稿决定中的 module 也用这些名称。标题层级、列表、数字读法与分支覆盖须逐项走查。销售模版取 sales.md 的八个标题。只按已确认事实写权益、费用、限制和号码来源。客户做决定之前说明重要条件。被问是否 AI 时如实回答，明确要求停止就停止。没有平台事件或权限时不许虚构回拨、代办或计时能力。
 
 单稿默认 writing_mode=single。双稿在 request.json 中设置 writing_mode=dual 和 authors 两个作者标识。分别保存 host.md、peer.md、candidate.md。按章节顺序写 decisions.json，每项包含 module、take（host、peer、combine 或 same）、host_anchor、peer_anchor、final_anchor 和 reason。每段引用要能回到对应稿件的同一章。运行 `"$PY" "$S/the-first-prompt/scripts/first_prompt.py" merge` 后再 check。正文变化就重新合稿并保存新记录。

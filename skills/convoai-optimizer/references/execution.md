@@ -48,8 +48,8 @@ verdict 取 valid、partial、disputed、unknown、covered。disposition 取 app
 [{"id":"B1","trigger":"看到添加按钮","action":"提示点击","boundary":"已发送不再点击","ref":"事实版本、条款和反馈","old":"旧稿中的逐字摘录"}]
 ```
 
-- first 请求中 map、framework、style 各填经确认的材料文件路径。headings 用一级标题文本数组，去掉开头的井号和空格。variables 为不带双花括号的变量名数组，无变量填空数组。
-- reframe 首轮无 triggers 只审计。证据确立后 request 加 triggers，例如 `[{"type":"conflict","locations":["L20","L90"],"evidence":"同一状态一处要求等候另一处要求继续","impact":"会提前推进"}]`。duplicate 同结构。growth 填 before、after 字符数和 behavior_delta 行为差异说明，附证据与影响。regression_ids 填完整历史用例 ID，如无现成套件就基于全量清单建立并记录初始基线。检查清单确实覆盖历史，不得挑选少数。默认沿用父稿一级标题，如指定新框架需同时给 headings 和 framework_authorization。
+- first 请求中 map、framework、style 各填经确认的材料文件路径。headings 按正文顺序填模块名。通用稿填 XML 标签名，不带尖括号。销售稿填一级标题，不带井号。variables 为不带双花括号的变量名数组，无变量填空数组。
+- reframe 首轮无 triggers 只审计。证据确立后 request 加 triggers，例如 `[{"type":"conflict","locations":["L20","L90"],"evidence":"同一状态一处要求等候另一处要求继续","impact":"会提前推进"}]`。duplicate 同结构。growth 填 before、after 字符数和 behavior_delta 行为差异说明，附证据与影响。regression_ids 填完整历史用例 ID，如无现成套件就基于全量清单建立并记录初始基线。检查清单确实覆盖历史，不得挑选少数。默认沿用父稿一级标题或 XML 标签，如指定新框架需同时给 headings 和 framework_authorization。
 
 冻结后由宿主写 candidate.md，mapping.json 以行为 id 为键、候选中的可定位原文为值。执行 `"$PY" "$OPT" check`，再按授权运行 `"$PY" "$OPT" test --profile "$PROFILE" --out rc1`。首稿仅测候选，重构成对跑全套。summary.json 与分批实答存于输出目录。任何校验失败、报告不完整或 UNKNOWN 均需说明。脚本验证已登记用例和结构，宿主仍需核对行为等价及完整性。正式多轮回归单独交接 Simulation 与 Eval。
 
