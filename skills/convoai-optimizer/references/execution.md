@@ -36,7 +36,7 @@ verdict 取 valid、partial、disputed、unknown、covered。disposition 取 app
 - facts-review.json 以来源编号为键，条目含 decision（apply、covered 或 hold）、rationale、citations 数组。引用字段 ref、line（从 1 起）、quote（该行原文）、kind（条款或客户反馈）。无直接反馈时写 feedback_search。每项 apply 至少引目标版一次。
 - cases.json 的 source 换为 I-01 等组号或 F-01 等条款号，完整覆盖 apply，其他项目不进入修订。
 
-冻结后执行 `"$PY" "$OPT" rewrite --profile "$PROFILE" --out rc1`。程序会调用随包的 ReAPO 单轮适配版 的 run_react_optimizer，写作端沿用本机 Codex CLI，测试端按受测坐席 profile 运行。PROFILE 指可信 JSON 文件或 Markdown 中的 JSON 代码块，使用本机凭据。复核已有结果可执行 `"$PY" "$OPT" verify --out rc1`。保留 result.json、candidate.md、quick-test.json 和会话记录。每项要求父稿至少一个目标失败，候选所有目标和对照均通过。no_change 要核对理由。局部修复不得绕过失败报告手改发布。重试用新目录。
+冻结后执行 `"$PY" "$OPT" rewrite --profile "$PROFILE" --out rc1`。程序会调用随包的 ReAPO 单轮适配版 的 run_react_optimizer，写作端默认使用当前宿主，测试端按受测坐席 profile 运行。PROFILE 指可信 JSON 文件或 Markdown 中的 JSON 代码块，使用本机凭据。复核已有结果可执行 `"$PY" "$OPT" verify --out rc1`。保留 result.json、candidate.md、quick-test.json 和会话记录。每项要求父稿至少一个目标失败，候选所有目标和对照均通过。no_change 要核对理由。局部修复不得绕过失败报告手改发布。重试用新目录。
 
 ## 首稿与重构专用
 

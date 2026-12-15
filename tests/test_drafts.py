@@ -28,6 +28,7 @@ class WholeDraft(unittest.TestCase):
             shutil.copytree(ROOT / "examples/facts", Path.cwd(), dirs_exist_ok=True)
             env = dict(
                 os.environ,
+                CONVOAI_BACKEND="codex",
                 DEMO_KEY="local-fixture",
                 OPTIMIZER_CONFIG_HOME=d,
                 PATH=d + os.pathsep + os.environ["PATH"],

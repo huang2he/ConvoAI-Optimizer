@@ -285,6 +285,8 @@ def inputs(r):
                     "missing control " + k,
                 )
         if mode == "first":
+            if Path("replay.json").exists():
+                files.append("replay.json")
             fields(r, "map framework style headings")
             from authoring import select
 
@@ -351,6 +353,15 @@ def check(r, path):
     if mode == "first":
         from authoring import check_draft
 
+        need(
+            r.get("writing_mode", "single") in ("single", "dual"),
+            "unknown writing_mode",
+        )
+        if r.get("writing_mode") == "dual":
+            sys.path.insert(0, str(ENGINE.parents[1] / "the-first-prompt/scripts"))
+            from playbook import merge
+
+            need(merge() == read("merge.json"), "stale merge record")
         result["authoring"] = check_draft(r, text)
         export = Path("candidate.json")
         if not export.exists():
@@ -498,7 +509,9 @@ def main():
         ]
         for ref in r["refs"]:
             args.extend(["--facts", ref])
-        subprocess.run(args, check=True)
+        rc = subprocess.run(args).returncode
+        if rc:
+            raise SystemExit(rc)
         need(inputs(r) == lock, "inputs changed during run")
     return verify(a.out, r)
 

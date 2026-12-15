@@ -1,0 +1,2054 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "project",
+    "mode",
+    "inputs",
+    "status",
+    "outputs",
+    "summary",
+    "next",
+    "gaps"
+  ],
+  "properties": {
+    "project": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "next": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "mode": {
+          "const": "first"
+        },
+        "status": {
+          "const": "candidate"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "facts",
+            "map",
+            "framework",
+            "style"
+          ],
+          "properties": {
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "map": {
+              "type": "string",
+              "minLength": 1
+            },
+            "framework": {
+              "type": "string",
+              "minLength": 1
+            },
+            "style": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [
+            "prompt",
+            "content_json",
+            "behavior_map",
+            "cases",
+            "review"
+          ],
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "content_json": {
+              "type": "string",
+              "minLength": 1
+            },
+            "behavior_map": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cases": {
+              "type": "string",
+              "minLength": 1
+            },
+            "review": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "first"
+        },
+        "status": {
+          "const": "local_pass"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "facts",
+            "map",
+            "framework",
+            "style"
+          ],
+          "properties": {
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "map": {
+              "type": "string",
+              "minLength": 1
+            },
+            "framework": {
+              "type": "string",
+              "minLength": 1
+            },
+            "style": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [
+            "prompt",
+            "content_json",
+            "behavior_map",
+            "cases",
+            "review",
+            "replay"
+          ],
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "content_json": {
+              "type": "string",
+              "minLength": 1
+            },
+            "behavior_map": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cases": {
+              "type": "string",
+              "minLength": 1
+            },
+            "review": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "first"
+        },
+        "status": {
+          "const": "ready"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "facts",
+            "map",
+            "framework",
+            "style"
+          ],
+          "properties": {
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "map": {
+              "type": "string",
+              "minLength": 1
+            },
+            "framework": {
+              "type": "string",
+              "minLength": 1
+            },
+            "style": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [
+            "prompt",
+            "content_json",
+            "behavior_map",
+            "cases",
+            "review",
+            "replay",
+            "simulation",
+            "evaluation",
+            "human_clearance"
+          ],
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "content_json": {
+              "type": "string",
+              "minLength": 1
+            },
+            "behavior_map": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cases": {
+              "type": "string",
+              "minLength": 1
+            },
+            "review": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "gaps": {
+          "maxItems": 0
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "first"
+        },
+        "status": {
+          "const": "review_only"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "facts",
+            "map",
+            "framework",
+            "style"
+          ],
+          "properties": {
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "map": {
+              "type": "string",
+              "minLength": 1
+            },
+            "framework": {
+              "type": "string",
+              "minLength": 1
+            },
+            "style": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [
+            "review"
+          ],
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "content_json": {
+              "type": "string",
+              "minLength": 1
+            },
+            "behavior_map": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cases": {
+              "type": "string",
+              "minLength": 1
+            },
+            "review": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "first"
+        },
+        "status": {
+          "const": "blocked"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "map": {
+              "type": "string",
+              "minLength": 1
+            },
+            "framework": {
+              "type": "string",
+              "minLength": 1
+            },
+            "style": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "content_json": {
+              "type": "string",
+              "minLength": 1
+            },
+            "behavior_map": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cases": {
+              "type": "string",
+              "minLength": 1
+            },
+            "review": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "gaps": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "diagnose"
+        },
+        "status": {
+          "const": "diagnosed"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "evaluation",
+            "conversations",
+            "tested_prompt",
+            "tested_facts",
+            "facts",
+            "rules"
+          ],
+          "properties": {
+            "evaluation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "conversations": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tested_prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tested_facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rules": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [
+            "inventory",
+            "diagnosis"
+          ],
+          "properties": {
+            "inventory": {
+              "type": "string",
+              "minLength": 1
+            },
+            "diagnosis": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "diagnose"
+        },
+        "status": {
+          "const": "no_change"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "evaluation",
+            "conversations",
+            "tested_prompt",
+            "tested_facts",
+            "facts",
+            "rules"
+          ],
+          "properties": {
+            "evaluation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "conversations": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tested_prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tested_facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rules": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [
+            "inventory",
+            "diagnosis"
+          ],
+          "properties": {
+            "inventory": {
+              "type": "string",
+              "minLength": 1
+            },
+            "diagnosis": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "diagnose"
+        },
+        "status": {
+          "const": "calibrate"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "evaluation",
+            "conversations",
+            "tested_prompt",
+            "tested_facts",
+            "facts",
+            "rules"
+          ],
+          "properties": {
+            "evaluation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "conversations": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tested_prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tested_facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rules": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [
+            "inventory",
+            "diagnosis"
+          ],
+          "properties": {
+            "inventory": {
+              "type": "string",
+              "minLength": 1
+            },
+            "diagnosis": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "diagnose"
+        },
+        "status": {
+          "const": "review_only"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "evaluation",
+            "conversations",
+            "tested_prompt",
+            "tested_facts",
+            "facts",
+            "rules"
+          ],
+          "properties": {
+            "evaluation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "conversations": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tested_prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tested_facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rules": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [
+            "inventory",
+            "diagnosis"
+          ],
+          "properties": {
+            "inventory": {
+              "type": "string",
+              "minLength": 1
+            },
+            "diagnosis": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "diagnose"
+        },
+        "status": {
+          "const": "blocked"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "evaluation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "conversations": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tested_prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tested_facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rules": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "inventory": {
+              "type": "string",
+              "minLength": 1
+            },
+            "diagnosis": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "gaps": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "eval"
+        },
+        "status": {
+          "const": "no_change"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "evaluation",
+            "conversations",
+            "tested_prompt",
+            "tested_facts",
+            "facts",
+            "rules",
+            "baseline"
+          ],
+          "properties": {
+            "evaluation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "conversations": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tested_prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tested_facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rules": {
+              "type": "string",
+              "minLength": 1
+            },
+            "baseline": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [
+            "diagnosis"
+          ],
+          "properties": {
+            "diagnosis": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "edits": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cases": {
+              "type": "string",
+              "minLength": 1
+            },
+            "quick_test": {
+              "type": "string",
+              "minLength": 1
+            },
+            "changelog": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "eval"
+        },
+        "status": {
+          "const": "calibrate"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "evaluation",
+            "conversations",
+            "tested_prompt",
+            "tested_facts",
+            "facts",
+            "rules",
+            "baseline"
+          ],
+          "properties": {
+            "evaluation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "conversations": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tested_prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tested_facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rules": {
+              "type": "string",
+              "minLength": 1
+            },
+            "baseline": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [
+            "diagnosis"
+          ],
+          "properties": {
+            "diagnosis": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "edits": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cases": {
+              "type": "string",
+              "minLength": 1
+            },
+            "quick_test": {
+              "type": "string",
+              "minLength": 1
+            },
+            "changelog": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "eval"
+        },
+        "status": {
+          "const": "candidate"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "evaluation",
+            "conversations",
+            "tested_prompt",
+            "tested_facts",
+            "facts",
+            "rules",
+            "baseline"
+          ],
+          "properties": {
+            "evaluation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "conversations": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tested_prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tested_facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rules": {
+              "type": "string",
+              "minLength": 1
+            },
+            "baseline": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [
+            "diagnosis",
+            "prompt",
+            "edits",
+            "cases"
+          ],
+          "properties": {
+            "diagnosis": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "edits": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cases": {
+              "type": "string",
+              "minLength": 1
+            },
+            "quick_test": {
+              "type": "string",
+              "minLength": 1
+            },
+            "changelog": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "eval"
+        },
+        "status": {
+          "const": "local_pass"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "evaluation",
+            "conversations",
+            "tested_prompt",
+            "tested_facts",
+            "facts",
+            "rules",
+            "baseline"
+          ],
+          "properties": {
+            "evaluation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "conversations": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tested_prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tested_facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rules": {
+              "type": "string",
+              "minLength": 1
+            },
+            "baseline": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [
+            "diagnosis",
+            "prompt",
+            "edits",
+            "cases",
+            "quick_test",
+            "changelog"
+          ],
+          "properties": {
+            "diagnosis": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "edits": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cases": {
+              "type": "string",
+              "minLength": 1
+            },
+            "quick_test": {
+              "type": "string",
+              "minLength": 1
+            },
+            "changelog": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "eval"
+        },
+        "status": {
+          "const": "review_only"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "evaluation",
+            "conversations",
+            "tested_prompt",
+            "tested_facts",
+            "facts",
+            "rules",
+            "baseline"
+          ],
+          "properties": {
+            "evaluation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "conversations": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tested_prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tested_facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rules": {
+              "type": "string",
+              "minLength": 1
+            },
+            "baseline": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [
+            "diagnosis"
+          ],
+          "properties": {
+            "diagnosis": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "edits": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cases": {
+              "type": "string",
+              "minLength": 1
+            },
+            "quick_test": {
+              "type": "string",
+              "minLength": 1
+            },
+            "changelog": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "eval"
+        },
+        "status": {
+          "const": "blocked"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "evaluation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "conversations": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tested_prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tested_facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rules": {
+              "type": "string",
+              "minLength": 1
+            },
+            "baseline": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "diagnosis": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "edits": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cases": {
+              "type": "string",
+              "minLength": 1
+            },
+            "quick_test": {
+              "type": "string",
+              "minLength": 1
+            },
+            "changelog": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "gaps": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "facts"
+        },
+        "status": {
+          "const": "no_change"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "previous_facts",
+            "facts",
+            "baseline"
+          ],
+          "properties": {
+            "previous_facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "baseline": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [
+            "impact"
+          ],
+          "properties": {
+            "impact": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "edits": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cases": {
+              "type": "string",
+              "minLength": 1
+            },
+            "quick_test": {
+              "type": "string",
+              "minLength": 1
+            },
+            "changelog": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "facts"
+        },
+        "status": {
+          "const": "candidate"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "previous_facts",
+            "facts",
+            "baseline"
+          ],
+          "properties": {
+            "previous_facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "baseline": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [
+            "impact",
+            "prompt",
+            "edits",
+            "cases"
+          ],
+          "properties": {
+            "impact": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "edits": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cases": {
+              "type": "string",
+              "minLength": 1
+            },
+            "quick_test": {
+              "type": "string",
+              "minLength": 1
+            },
+            "changelog": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "facts"
+        },
+        "status": {
+          "const": "local_pass"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "previous_facts",
+            "facts",
+            "baseline"
+          ],
+          "properties": {
+            "previous_facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "baseline": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [
+            "impact",
+            "prompt",
+            "edits",
+            "cases",
+            "quick_test",
+            "changelog"
+          ],
+          "properties": {
+            "impact": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "edits": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cases": {
+              "type": "string",
+              "minLength": 1
+            },
+            "quick_test": {
+              "type": "string",
+              "minLength": 1
+            },
+            "changelog": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "facts"
+        },
+        "status": {
+          "const": "review_only"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "previous_facts",
+            "facts",
+            "baseline"
+          ],
+          "properties": {
+            "previous_facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "baseline": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [
+            "impact"
+          ],
+          "properties": {
+            "impact": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "edits": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cases": {
+              "type": "string",
+              "minLength": 1
+            },
+            "quick_test": {
+              "type": "string",
+              "minLength": 1
+            },
+            "changelog": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "facts"
+        },
+        "status": {
+          "const": "blocked"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "previous_facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "baseline": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "impact": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "edits": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cases": {
+              "type": "string",
+              "minLength": 1
+            },
+            "quick_test": {
+              "type": "string",
+              "minLength": 1
+            },
+            "changelog": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "gaps": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "reframe"
+        },
+        "status": {
+          "const": "no_change"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "facts",
+            "baseline",
+            "history"
+          ],
+          "properties": {
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "baseline": {
+              "type": "string",
+              "minLength": 1
+            },
+            "history": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [
+            "audit"
+          ],
+          "properties": {
+            "audit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "behavior_map": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cases": {
+              "type": "string",
+              "minLength": 1
+            },
+            "regression": {
+              "type": "string",
+              "minLength": 1
+            },
+            "changelog": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "reframe"
+        },
+        "status": {
+          "const": "candidate"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "facts",
+            "baseline",
+            "history"
+          ],
+          "properties": {
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "baseline": {
+              "type": "string",
+              "minLength": 1
+            },
+            "history": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [
+            "audit",
+            "prompt",
+            "behavior_map",
+            "cases"
+          ],
+          "properties": {
+            "audit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "behavior_map": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cases": {
+              "type": "string",
+              "minLength": 1
+            },
+            "regression": {
+              "type": "string",
+              "minLength": 1
+            },
+            "changelog": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "reframe"
+        },
+        "status": {
+          "const": "local_pass"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "facts",
+            "baseline",
+            "history"
+          ],
+          "properties": {
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "baseline": {
+              "type": "string",
+              "minLength": 1
+            },
+            "history": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [
+            "audit",
+            "prompt",
+            "behavior_map",
+            "cases",
+            "regression",
+            "changelog"
+          ],
+          "properties": {
+            "audit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "behavior_map": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cases": {
+              "type": "string",
+              "minLength": 1
+            },
+            "regression": {
+              "type": "string",
+              "minLength": 1
+            },
+            "changelog": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "reframe"
+        },
+        "status": {
+          "const": "review_only"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "facts",
+            "baseline",
+            "history"
+          ],
+          "properties": {
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "baseline": {
+              "type": "string",
+              "minLength": 1
+            },
+            "history": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [
+            "audit"
+          ],
+          "properties": {
+            "audit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "behavior_map": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cases": {
+              "type": "string",
+              "minLength": 1
+            },
+            "regression": {
+              "type": "string",
+              "minLength": 1
+            },
+            "changelog": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "mode": {
+          "const": "reframe"
+        },
+        "status": {
+          "const": "blocked"
+        },
+        "inputs": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "facts": {
+              "type": "string",
+              "minLength": 1
+            },
+            "baseline": {
+              "type": "string",
+              "minLength": 1
+            },
+            "history": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "audit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "behavior_map": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cases": {
+              "type": "string",
+              "minLength": 1
+            },
+            "regression": {
+              "type": "string",
+              "minLength": 1
+            },
+            "changelog": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "gaps": {
+          "minItems": 1
+        }
+      }
+    }
+  ]
+}

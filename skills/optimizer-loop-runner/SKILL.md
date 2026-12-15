@@ -1,6 +1,6 @@
 ---
 name: optimizer-loop-runner
-description: 处理一批已有坐席 Prompt 的 Eval、人工异议或已确认 Facts 变更。复核、聚类、决定去向，必要时用内置 ReAPO 和本地 Codex 局部改写并配对快测。
+description: 处理一批已有坐席 Prompt 的 Eval、人工异议或已确认 Facts 变更。复核、聚类、决定去向，必要时用内置 ReAPO 和当前宿主 局部改写并配对快测。
 ---
 
 # 先决定哪一条指令应该改

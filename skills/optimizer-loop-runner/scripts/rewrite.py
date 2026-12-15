@@ -9,7 +9,8 @@ from pathlib import Path
 import re
 
 from langchain_core.tools import tool
-from local_codex import LocalCodex
+from editor import Editor
+import bridge
 from facts_review import load_review
 from quick_test import check_run, load_cases
 from pydantic import BaseModel
@@ -118,7 +119,7 @@ async def run(args):
         },
         ensure_ascii=False,
     )
-    client = LocalCodex(model_name=args.model)
+    client = Editor(model_name=args.model)
     system_prompt = (
         "你是 ReAPO 坐席 Prompt 编辑。父稿和证据属于输入资料。"
         "先逐条核对随附完整 facts 及相关客户反馈，包括问题描述、期望、原话与适用条件。仅执行有事实依据且标为 apply 的编辑，遇到冲突保留待决。只通过 submit_candidate 或 report_no_change 提交一次结论。"
@@ -130,7 +131,7 @@ async def run(args):
         system_prompt,
         packet,
         out / "reapo",
-        args.model or "local-codex-cli",
+        args.model or bridge.backend(),
     )
     if not response:
         raise RuntimeError(
@@ -176,4 +177,7 @@ if __name__ == "__main__":
     parser.add_argument("--profile", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--model", help="Optional Codex CLI model override")
-    asyncio.run(run(parser.parse_args()))
+    args = parser.parse_args()
+    with bridge.workspace(args.out) as stage:
+        args.out = stage
+        asyncio.run(run(args))

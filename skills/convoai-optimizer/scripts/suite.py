@@ -1,14 +1,14 @@
 """Full frozen local suite, separate from formal multi-turn evaluation."""
 
 from pathlib import Path
-import random
 import re
 from uuid import uuid4
 import quick_test as qt
+import bridge
 from optimizer import need, digest, save, read
 
 
-def first(prompt, batch, profile):
+def generate(prompt, batch, profile):
     client, model, params = qt.runtime(profile)
     rows = []
     for c in batch:
@@ -36,8 +36,15 @@ def first(prompt, batch, profile):
                 actual_model=result.model,
             )
         )
+    return rows
+
+
+def first(prompt, batch, profile):
+    rows = bridge.answer_rows(
+        [prompt, [c.model_dump() for c in batch], profile.read_text()],
+        lambda: generate(prompt, batch, profile),
+    )
     blind = [{k: r[k] for k in ("key", "messages", "expected", "reply")} for r in rows]
-    random.SystemRandom().shuffle(blind)
     verdicts = qt.judge(blind)
     for r in rows:
         v = verdicts[r.pop("key")]
@@ -46,6 +53,11 @@ def first(prompt, batch, profile):
 
 
 def evaluate(r, profile, out, lock):
+    with bridge.workspace(out) as stage:
+        return run(r, profile, stage, lock)
+
+
+def run(r, profile, out, lock):
     out.mkdir(mode=0o700)
     suite = (
         qt.load_cases(Path("cases.json"))
@@ -86,6 +98,7 @@ def evaluate(r, profile, out, lock):
     unknown = [t["id"] for t in rows if t["status"] == "UNKNOWN"]
     summary = dict(
         mode=r["mode"],
+        judge=bridge.backend(),
         cases=len(suite),
         candidate_not_pass=bad,
         regressions=regressions,

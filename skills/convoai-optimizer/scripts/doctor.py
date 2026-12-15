@@ -11,7 +11,15 @@ import authoring
 import plan
 import importlib
 
-for module in ('reapo','local_codex','quick_test','rewrite','suite'):
+for module in (
+    "reapo",
+    "editor",
+    "bridge",
+    "validate_handoff",
+    "quick_test",
+    "rewrite",
+    "suite",
+):
     importlib.import_module(module)
 
 for scene, count in [("sales", 8), ("general", 7)]:
@@ -24,8 +32,8 @@ for skill in (plan.FIRST, plan.LOOP, plan.FRAME, "convoai-optimizer"):
         raise FileNotFoundError(skill)
 print("OK: four skills, Gemini + Agora, embedded ReAPO imports")
 print(
-    "Codex CLI:",
+    "Default: host. Optional Codex CLI:",
     "found (login not checked)"
     if shutil.which("codex")
-    else "missing, required for model runs",
+    else "not installed (optional)",
 )

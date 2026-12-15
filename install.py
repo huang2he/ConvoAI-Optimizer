@@ -14,7 +14,7 @@ names = (
     "optimizer-loop-runner",
     "reframe-after-rounds",
 )
-target = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")) / "skills"
+target = Path(os.environ.get("CONVOAI_SKILLS_DIR", Path.home() / ".agents" / "skills"))
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--target", type=Path, default=target)
 args = parser.parse_args()

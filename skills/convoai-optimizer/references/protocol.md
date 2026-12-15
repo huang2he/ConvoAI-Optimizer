@@ -1,6 +1,6 @@
 # 三个子 Skill 共用的执行约定
 
-直接调用子 Skill 也执行本页，随后回到所选模式。宿主 Codex 负责阅读、判断、写稿和调用程序。以下 JSON 和命令由宿主准备，用户可以只给项目、文件或运行 ID。
+先读[宿主协议](host.md)。收到 42 后由宿主完成请求并恢复运行。交付按[统一交接契约](contracts.md)写 handoff.json，校验后一并给出。直接调用子 Skill 也执行本页，随后回到所选模式。宿主 Agent 负责阅读、判断、写稿和调用程序。以下 JSON 和命令由宿主准备，用户可以只给项目、文件或运行 ID。
 
 ## 先固定输入和权限
 
@@ -20,7 +20,7 @@
 mode 可为 first、diagnose、eval、facts、reframe。policy 取 allow（项目允许）、calibrate（改稿交回评分方）、review（仅分析）。仅当项目方明确给出本次改稿指示时，附 owner_instruction 原话及出处，不能由模型自动补写。用户要求只诊断时用 diagnose，限制 scope 为 review。scope 缺省允许按 policy 处理本地候选。无需运行改写脚本也能完成审计。命令如下。
 
 ```sh
-S="${CODEX_HOME:-$HOME/.codex}/skills"
+S="${CONVOAI_SKILLS_DIR:-$HOME/.agents/skills}"
 OPT="$S/convoai-optimizer/scripts/optimizer.py"
 PY="$S/convoai-optimizer/.venv/bin/python"
 "$PY" "$OPT" route
@@ -30,7 +30,7 @@ PY="$S/convoai-optimizer/.venv/bin/python"
 
 ## 测试与交付
 
-按 [执行与数据格式](execution.md) 生成并冻结测试，先有判据，再看候选。用例触发条件、相邻分支和判据的业务正确性由 Codex 回读原始证据检查。历史客户答复只提供上下文。一次快测只生成紧接触发轮的一次答复，不能证明多轮行为。JUDGE 不知道版本，坐席看不到 expected。重试要有具体改动或可恢复原因，保留原报告，避免反复抽样直到通过。
+按 [执行与数据格式](execution.md) 生成并冻结测试，先有判据，再看候选。用例触发条件、相邻分支和判据的业务正确性由宿主 回读原始证据检查。历史客户答复只提供上下文。一次快测只生成紧接触发轮的一次答复，不能证明多轮行为。JUDGE 不知道版本，坐席看不到 expected。重试要有具体改动或可恢复原因，保留原报告，避免反复抽样直到通过。
 
 报告首行写决策，附各问题摘要、来源、处置原因、命中话轮、预计行为、对照及未覆盖范围。候选经过行为和原文差异审阅，才按用户授权交付。项目需要正式运行时，将候选交 Simulation，再由 Eval 评分。区分静态检查、本地快测、正式回归和人工准出，不能把前一步当作后一步。获授权发布时按项目约定复核版本、写完整 Prompt、配套文件、Changelog 和交接，读回核对哈希。每个变更写清解决了什么及证据。无需变更则只交付复核结论。不自行启停定时任务。
 

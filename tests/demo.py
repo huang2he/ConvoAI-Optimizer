@@ -62,7 +62,12 @@ def run(live=False, mode="facts"):
         def save(name, obj):
             (d / name).write_text(json.dumps(obj, ensure_ascii=False))
 
-        env = dict(os.environ, DEMO_KEY="local-only", OPTIMIZER_CONFIG_HOME=home)
+        env = dict(
+            os.environ,
+            CONVOAI_BACKEND="codex",
+            DEMO_KEY="local-only",
+            OPTIMIZER_CONFIG_HOME=home,
+        )
         if not live:
             fake = Path(home) / "codex"
             fake.write_text(
