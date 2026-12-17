@@ -15,6 +15,7 @@ description: 用户要写电话坐席的第一版 Prompt、查一通电话为什
 
 读完选中的 Skill，再动手。能用一个做完就用一个。
 
+- “把所有通话分支审计一遍，保留坐席原话并给我可编辑的 XMind。” → [通话研究与分支审计](../voice-recording-research/SKILL.md)
 - “用这些录音给我写第一版。” → [写首稿](../the-first-prompt/SKILL.md)
 - “客户说不方便，坐席怎么还在问地址？” → [查这通电话](../optimizer-loop-runner/SKILL.md)
 - “周六改成十点开门，帮我改一下。” → [按新规则改稿](../optimizer-loop-runner/SKILL.md)

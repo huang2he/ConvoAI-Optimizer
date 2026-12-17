@@ -29,10 +29,10 @@ for scene, count in [("sales", 8), ("general", 6)]:
     titles = template_headings(name,path.read_text())
     if len(titles) != count:
         raise ValueError("Template error: " + name)
-for skill in (plan.FIRST, plan.LOOP, plan.FRAME, "convoai-optimizer"):
+for skill in (plan.FIRST, plan.LOOP, plan.FRAME, "convoai-optimizer", "voice-recording-research"):
     if not (root / skill / "SKILL.md").is_file():
         raise FileNotFoundError(skill)
-print("OK: four skills, 销售模版 + 通用模版, embedded ReAPO imports")
+print("OK: five skills, 销售模版 + 通用模版, embedded ReAPO imports")
 print(
     "Default: host. Optional Codex CLI:",
     "found (login not checked)"

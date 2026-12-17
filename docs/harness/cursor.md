@@ -2,7 +2,7 @@
 
 [客户端适配](README.md) · [第一次试用](../guide/01-start.md)
 
-让 Agent 打开安装目录里的 `convoai-optimizer/SKILL.md`。如果当前版本已发现这个 Skill，可从菜单选择。目录可由安装器的 `--target` 指定，四个 Skill 要放在一起。
+让 Agent 打开安装目录里的 `convoai-optimizer/SKILL.md`。如果当前版本已发现这个 Skill，可从菜单选择。目录可由安装器的 `--target` 指定，五个 Skill 要放在一起。
 
 ```text
 先读 ~/.agents/skills/convoai-optimizer/SKILL.md。

@@ -72,7 +72,7 @@ class Bundle(unittest.TestCase):
             authoring.select(dict(scene="sales"))
 
     def test_links(self):
-        for skill in (plan.FIRST, plan.LOOP, plan.FRAME, "convoai-optimizer"):
+        for skill in (plan.FIRST, plan.LOOP, plan.FRAME, "convoai-optimizer", "voice-recording-research"):
             for doc in (S / skill).rglob("*.md"):
                 if ".venv" in doc.parts:
                     continue
@@ -84,7 +84,7 @@ class Bundle(unittest.TestCase):
         # Every task-specific guide must be reachable from a skill entry.
         pending = [
             S / name / "SKILL.md"
-            for name in (plan.FIRST, plan.LOOP, plan.FRAME, "convoai-optimizer")
+            for name in (plan.FIRST, plan.LOOP, plan.FRAME, "convoai-optimizer", "voice-recording-research")
         ]
         visited = set()
         while pending:

@@ -1,0 +1,16 @@
+{
+  "branches": [
+    {
+      "id":"A1","sheet":"进度","scene":"客户询问审核进度","action":"引导查看申请记录",
+      "status":"live","rules":["R1"],"evidence":["demo:m0001"],
+      "reason":"客户尚未进入查询页","shortfall":"只找到两条不重复且符合规则的完整回复",
+      "candidates":[
+        {"doc":"D1","when":"初次查询","fit":5,"clarity":5},
+        {"sid":"demo:m0002","when":"客户已经登录","fit":5,"clarity":4}
+      ],
+      "next":[{"when":"已经找到","to":"END"},{"when":"页面异常","to":"A2"}]
+    },
+    {"id":"A2","sheet":"异常","scene":"页面无法加载","action":"核实屏幕提示","status":"gap",
+     "rules":["R1"],"reason":"演示中未提供页面异常的核实原话"}
+  ]
+}

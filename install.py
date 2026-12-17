@@ -1,4 +1,4 @@
-"""Install four sibling skills without overwriting existing skills."""
+"""Install five sibling skills without overwriting existing skills."""
 
 import argparse
 import os
@@ -13,6 +13,7 @@ names = (
     "the-first-prompt",
     "optimizer-loop-runner",
     "reframe-after-rounds",
+    "voice-recording-research",
 )
 target = Path(os.environ.get("CONVOAI_SKILLS_DIR", Path.home() / ".agents" / "skills"))
 parser = argparse.ArgumentParser(description=__doc__)

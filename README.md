@@ -26,6 +26,12 @@ python3 install.py
 
 [一个入口](skills/convoai-optimizer/SKILL.md)会按要求选下面的工作。也可以直接打开某一个 Skill。
 
+### [通话研究与分支审计](skills/voice-recording-research/SKILL.md)
+
+> 从这批通话转写里找出遗漏的分支。每个动作最多保留三条完整原话，标明来源和下一步，导出 XMind。
+
+安装器会同时安装这个技能。首次做本地语义聚类时再按[准备说明](skills/voice-recording-research/references/clustering.md)配置模型环境。已有聚类结果时可直接做[原话筛选与导图](skills/voice-recording-research/references/branch-audit.md)。业务资料和研究输出请放在仓库之外。
+
 ### [写第一版](skills/the-first-prompt/SKILL.md)
 
 > 用这些录音写一版试驾邀约。客户只说“发资料看看”，别算成预约成功。

@@ -12,7 +12,7 @@ cd ConvoAI-Optimizer
 python3 install.py
 ```
 
-安装器默认写入 `~/.agents/skills`。看到四个 Skill 的自检通过后，打开新会话。已有同名目录时安装器会停下，先按[安装说明](../setup.md)选择新目录，保留旧版。
+安装器默认写入 `~/.agents/skills`。看到五个 Skill 的自检通过后，打开新会话。已有同名目录时安装器会停下，先按[安装说明](../setup.md)选择新目录，保留旧版。
 
 ## 试一次只读分析
 
