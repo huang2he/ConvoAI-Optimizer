@@ -10,7 +10,6 @@ import re
 import shutil
 import sys
 import tempfile
-import unicodedata
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -22,6 +21,16 @@ from transcript_analysis import (
     _project_path,
 )
 from branch_xmind import export_map
+from turn_review import (
+    VERSION,
+    WEIGHTS,
+    turn_windows,
+    score,
+    aggregate,
+    retrieve,
+    norm,
+    logical_groups,
+)
 
 PHONE = re.compile(
     r"(?<!\d)(?:\+?86[ -]?)?1[3-9](?:[ -]?\d){9}(?!\d)|[\w.+-]+@[\w.-]+\.\w+"
@@ -246,38 +255,41 @@ def scan(root, run, config, inventory=None):
             "flags": checks,
             "rule_hits": conflicts,
         }
-    chains = []
-    # Consecutive same-speaker ASR rows stay distinct. Never skip unknowns or cross call boundaries.
+    # Restore source timestamps when they were not included in the cluster projection.
     for conv in convs:
-        groups = []
         for msg in conv["messages"]:
-            role = msg["role"]
-            sid = msg["message_id"]
-            if sid not in rows:
-                role = "barrier"
-            if not groups or groups[-1][0] != role:
-                groups.append((role, []))
-            groups[-1][1].append(sid)
-        for i, (role, sids) in enumerate(groups):
-            if role != "user":
-                continue
-
-            def after(offset, expected, groups=groups, i=i):
-                return (
-                    groups[i + offset][1]
-                    if i + offset < len(groups) and groups[i + offset][0] == expected
-                    else []
-                )
-
-            chains.append(
-                dict(
-                    call=conv["conversation_id"],
-                    customer=sids,
-                    response=after(1, "assistant"),
-                    feedback=after(2, "user") if after(1, "assistant") else [],
-                )
+            if msg["message_id"] in rows:
+                row = rows[msg["message_id"]]
+                for attr in ("start_seconds", "end_seconds"):
+                    if attr in msg.get("original_record", {}):
+                        row[attr] = msg["original_record"][attr]
+    groups = logical_groups(rows, config)
+    chains = []
+    for i, g in enumerate(groups):
+        if g["role"] != "user":
+            continue
+        resp = groups[i + 1] if i + 1 < len(groups) else None
+        reply = groups[i + 2] if i + 2 < len(groups) else None
+        response = (
+            resp["sids"]
+            if resp and resp["boundary"] == "speaker" and resp["role"] == "assistant"
+            else []
+        )
+        feedback = (
+            reply["sids"]
+            if response
+            and reply
+            and reply["boundary"] == "speaker"
+            and reply["role"] == "user"
+            else []
+        )
+        chains.append(
+            dict(
+                call=g["call"], customer=g["sids"], response=response, feedback=feedback
             )
+        )
     report = dict(
+        version=VERSION,
         run_id=run,
         source_sha256=m["conversations_sha256"],
         calls=len(calls),
@@ -293,7 +305,76 @@ def scan(root, run, config, inventory=None):
     return report, rows, chains, excluded
 
 
-def select(config, rows, review):
+def recall(config, rows, review, stage, report):
+    branches = keyed(review["branches"])
+    docs = keyed(config.get("documents", []))
+    windows = list(turn_windows(rows, config))
+    found = set()
+    totals = []
+    # Diagnose every source before human review, including non-matches.
+    prechecks = {}
+    for w in windows:
+        source_flags = {flag for sid in w["turn_sids"] for flag in rows[sid]["flags"]}
+        source_flags.update(
+            flags(w["turn"], "assistant", config.get("long_chars", 160))
+        )
+        if w["signal"] in ("absent", "ambiguous", "refusal_risk"):
+            source_flags.add(w["signal"])
+        prechecks[("sid", w["turn_sids"][0])] = sorted(source_flags)
+    for k, doc in docs.items():
+        fields = flags(needed(doc, "text"), "assistant", config.get("long_chars", 160))
+        if doc.get("kind") not in ("spoken", "revision_spoken"):
+            fields.append("rule_or_unclassified")
+        if doc.get("verified") is not True:
+            fields.append("unverified")
+        prechecks[("doc", k)] = fields
+    write_jsonl(
+        stage / "source-checks.jsonl",
+        (dict(kind=k, key=s, flags=v) for (k, s), v in prechecks.items()),
+    )
+    with (stage / "recall.jsonl").open("w", encoding="utf8") as f:
+        for bid, items in retrieve(branches.values(), windows, docs):
+            for x in items:
+                x["flags"] = prechecks[(x["kind"], x["key"])]
+                found.add((x["kind"], x["key"]))
+                f.write(json.dumps(x, ensure_ascii=False) + "\n")
+            totals.append(
+                dict(
+                    branch=bid,
+                    compared=len(windows) + len(docs),
+                    matched=len(items),
+                    reviewed_input=sum(i["reviewed_input"] for i in items),
+                    unreviewed=sum(not i["reviewed_input"] for i in items),
+                    sources=Counter(i["kind"] for i in items),
+                    status="no_hits"
+                    if not items
+                    else "not_reviewed"
+                    if not any(i["reviewed_input"] for i in items)
+                    else "partial"
+                    if not all(i["reviewed_input"] for i in items)
+                    else "all_submitted",
+                )
+            )
+    missing = [
+        dict(kind="sid", key=w["turn_sids"][0])
+        for w in windows
+        if ("sid", w["turn_sids"][0]) not in found
+    ]
+    missing.extend(dict(kind="doc", key=k) for k in docs if ("doc", k) not in found)
+    write_json(stage / "unmatched.json", missing)
+    write_json(stage / "coverage.json", totals)
+    report.update(
+        assistant_turns=len(windows),
+        documents=len(docs),
+        unmatched_sources=len(missing),
+        comparisons=sum(x["compared"] for x in totals),
+        recall_pairs=sum(x["matched"] for x in totals),
+        unreviewed_pairs=sum(x["unreviewed"] for x in totals),
+    )
+    return {x["branch"]: x for x in totals}
+
+
+def select(config, rows, review, coverage=None):
     rules = ruleset(config)
     docs = keyed(config.get("documents", []))
     branches = keyed(review["branches"])
@@ -302,6 +383,9 @@ def select(config, rows, review):
     )
     require(branches, "Empty review")
     decisions = []
+    turns = list(turn_windows(rows, config))
+    stats = aggregate(turns)
+    windows = {w["turn_sids"][0]: w for w in turns}
     for id, b in branches.items():
         for field in ("sheet", "scene", "action", "reason"):
             needed(b, field)
@@ -342,9 +426,37 @@ def select(config, rows, review):
             "Internal and gap branches cannot have speech",
         )
         ranked = []
+        b["pending_documents"] = []
+        b["coverage"] = (coverage or {}).get(id, {})
+        submitted = set()
         for c in candidates:
             require(
-                set(c) <= {"sid", "doc", "when", "fit", "clarity", "reject", "checked"},
+                set(c)
+                <= {
+                    "sid",
+                    "doc",
+                    "when",
+                    "fit",
+                    "clarity",
+                    "reject",
+                    "checked",
+                    "naturalness",
+                    "context",
+                    "reuse",
+                    "coherent",
+                    "rationale",
+                    "turn_sids",
+                    "feedback_sid",
+                    "evidence_turn",
+                    "opening",
+                    "length_reason",
+                    "fluency_reason",
+                    "attitude",
+                    "completion",
+                    "business_result",
+                    "feedback_reason",
+                    "cross_call_reason",
+                },
                 "Invalid candidate fields in " + id,
             )
             require(
@@ -355,10 +467,16 @@ def select(config, rows, review):
                 k = c["sid"]
                 x = rows[k]
                 require(x["role"] == "assistant", "Non-agent candidate: " + k)
-                text = x["text"]
-                loc = f"{x['conversation_id']} · 第 {x['message_index'] + 1} 条 · {k}"
+                require(k in windows, "Use first SID of the complete turn: " + k)
+                text = windows[k]["turn"]
                 kind = "转写原话"
-                checks = list(x["flags"])
+                checks = [
+                    f
+                    for sid in windows[k]["turn_sids"]
+                    for f in rows[sid]["flags"]
+                    if f != "short"
+                ]
+                loc = "、".join(windows[k]["turn_sids"])
             else:
                 k = c["doc"]
                 x = docs[k]
@@ -368,6 +486,11 @@ def select(config, rows, review):
                 checks = flags(text, "assistant", config.get("long_chars", 160))
                 if x.get("verified") is not True:
                     checks.append("unverified")
+            marker = (kind, k)
+            require(marker not in submitted, "Duplicate source within a branch: " + k)
+            submitted.add(marker)
+            checks.extend(flags(text, "assistant", config.get("long_chars", 160)))
+            checks = sorted(set(checks))
             conflict = [
                 rid
                 for rid, r in rules.items()
@@ -392,6 +515,18 @@ def select(config, rows, review):
                     invalid.append("unverified")
                 if review_flags and not str(c.get("checked") or "").strip():
                     invalid.extend(review_flags)
+            detail = {}
+            if status == "live" and not c.get("reject"):
+                detail, veto = score(
+                    c,
+                    text,
+                    rows,
+                    windows,
+                    stats,
+                    config,
+                    docs[k] if c.get("doc") else None,
+                )
+                invalid.extend(veto)
             for attr in ("fit", "clarity"):
                 require(
                     type(c.get(attr)) is int and 1 <= c[attr] <= 5, "Scores must be 1–5"
@@ -413,6 +548,12 @@ def select(config, rows, review):
                 checked=c.get("checked", ""),
                 decision=c.get("reject") or ",".join(invalid),
             )
+            item.update(detail)
+            if item["decision"]:
+                item["score"] = None
+            elif status == "live" and item["score"] is None:
+                item["decision"] = "document_pending"
+                b["pending_documents"].append({**item, "text": text})
             decisions.append(item)
             if not item["decision"]:
                 ranked.append((item, text))
@@ -421,11 +562,14 @@ def select(config, rows, review):
         seen = set()
         for item, text in sorted(
             ranked,
-            key=lambda p: (-p[0]["fit"], p[0]["kind"] != "业务原文", -p[0]["clarity"]),
+            key=lambda p: (
+                -(p[0].get("score") or 0),
+                -p[0]["fit"],
+                p[0]["kind"] != "业务原文",
+                -p[0]["clarity"],
+            ),
         ):
-            fingerprint = re.sub(
-                r"[^\w]", "", unicodedata.normalize("NFKC", text)
-            ).lower()
+            fingerprint = norm(text)
             if not fingerprint or fingerprint in seen:
                 item["decision"] = "duplicate"
                 continue
@@ -438,7 +582,19 @@ def select(config, rows, review):
         if status == "live" and not b["choices"]:
             b.pop("shortfall", None)
             b["status"] = "gap"
-            b["reason"] = "无通过核验的完整原句。" + b["reason"]
+            if b["pending_documents"]:
+                reason = "业务原句待实测。"
+            elif not candidates:
+                reason = (
+                    "尚未审阅候选。"
+                    if b["coverage"].get("matched")
+                    else "当前检索无命中。"
+                )
+            else:
+                reason = "已审候选均未通过。"
+            if b["coverage"].get("unreviewed"):
+                reason += f"另有 {b['coverage']['unreviewed']} 个检索命中未审。"
+            b["reason"] = reason + b["reason"]
     for b in branches.values():
         if b["status"] == "live" and len(b["choices"]) < 3:
             needed(b, "shortfall")
@@ -453,12 +609,12 @@ def main():
         p.add_argument("--" + key, required=True)
     sub = p.add_subparsers(dest="mode", required=True)
     sub.add_parser("ingest").add_argument("--input", required=True)
-    for mode in ["scan", "build"]:
+    for mode in ["scan", "recall", "build"]:
         sp = sub.add_parser(mode)
         sp.add_argument("--run-id", required=True)
         sp.add_argument("--config", required=True)
         sp.add_argument("--inventory")
-        if mode == "build":
+        if mode in ("recall", "build"):
             sp.add_argument("--review", required=True)
     a = p.parse_args()
     root, _ = project.load_project(a)
@@ -487,6 +643,13 @@ def main():
                     digest(path(a.inventory).read_bytes()) if a.inventory else None
                 )
                 if a.mode == "scan":
+                    windows = list(turn_windows(rows, config))
+                    report.update(
+                        assistant_turns=len(windows),
+                        documents=len(config.get("documents", [])),
+                    )
+                    write_jsonl(stage / "turn-windows.jsonl", windows)
+                    write_json(stage / "usage.json", aggregate(windows))
                     write_jsonl(stage / "turns.jsonl", rows.values())
                     write_jsonl(stage / "chains.jsonl", chains)
                     queue = defaultdict(list)
@@ -531,32 +694,70 @@ def main():
                         "inventory_sha256",
                     ):
                         require(review[k] == report[k], "Review mismatch: " + k)
-                    branches, decisions = select(config, rows, review)
-                    report.update(
-                        review_sha256=digest(raw),
-                        branch_counts=Counter(b["status"] for b in branches),
-                        selected=sum(
-                            len(b["choices"]) for b in branches if b["status"] == "live"
-                        ),
-                    )
-                    live = [b for b in branches if b["status"] == "live"]
-                    report["choices_per_live_action"] = Counter(
-                        len(b["choices"]) for b in live
-                    )
-                    report["distinct_live_texts"] = len(
-                        {v["text"] for b in live for v in b["choices"]}
-                    )
-                    report["decision_counts"] = Counter(
-                        d["decision"] for d in decisions
-                    )
-                    write_json(stage / "branches.json", branches)
-                    write_jsonl(stage / "decisions.jsonl", decisions)
-                    export_map(
-                        stage / "branches.xmind",
-                        config.get("title", "通话分支审计"),
-                        branches,
-                        report,
-                    )
+                    coverage = recall(config, rows, review, stage, report)
+                    if a.mode == "build":
+                        branches, decisions = select(config, rows, review, coverage)
+                        report.update(
+                            weights=WEIGHTS,
+                            document_pending=sum(
+                                len(b["pending_documents"]) for b in branches
+                            ),
+                            reviewed_pairs=len(decisions),
+                        )
+                        summaries = {}
+                        for item in decisions:
+                            if item.get("fingerprint") and item.get("feedback_sids"):
+                                key = item["branch"] + ":" + item["fingerprint"]
+                                summary = summaries.setdefault(
+                                    key,
+                                    dict(
+                                        calls=set(),
+                                        attitudes=Counter(),
+                                        completion=Counter(),
+                                        occurrences=set(),
+                                    ),
+                                )
+                                sid = item["turn_sids"][0]
+                                if sid not in summary["occurrences"]:
+                                    summary["occurrences"].add(sid)
+                                    summary["calls"].add(rows[sid]["conversation_id"])
+                                    summary["attitudes"][
+                                        item.get("attitude") or "unknown"
+                                    ] += 1
+                                    summary["completion"][
+                                        item.get("completion") or "unknown"
+                                    ] += 1
+                        for summary in summaries.values():
+                            for f in ("occurrences", "calls"):
+                                summary[f] = sorted(summary[f])
+                        write_json(stage / "reviewed-usage.json", summaries)
+                        report.update(
+                            review_sha256=digest(raw),
+                            branch_counts=Counter(b["status"] for b in branches),
+                            selected=sum(
+                                len(b["choices"])
+                                for b in branches
+                                if b["status"] == "live"
+                            ),
+                        )
+                        live = [b for b in branches if b["status"] == "live"]
+                        report["choices_per_live_action"] = Counter(
+                            len(b["choices"]) for b in live
+                        )
+                        report["distinct_live_texts"] = len(
+                            {v["text"] for b in live for v in b["choices"]}
+                        )
+                        report["decision_counts"] = Counter(
+                            d["decision"] for d in decisions
+                        )
+                        write_json(stage / "branches.json", branches)
+                        write_jsonl(stage / "decisions.jsonl", decisions)
+                        export_map(
+                            stage / "branches.xmind",
+                            config.get("title", "通话分支审计"),
+                            branches,
+                            report,
+                        )
             write_json(stage / "report.json", report)
             require(not target.exists(), "Output collision")
             stage.rename(target)

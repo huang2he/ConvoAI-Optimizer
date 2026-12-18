@@ -14,7 +14,7 @@ python3 "$TOOL" --project "$PROJECT" --scope "$SCOPE" --output batches/b01 inges
 
 逐通输入为每个 JSON 含 call_id 和 transcripts.workbook_asr 列表，每条用 speaker、text 及可选 start_seconds、end_seconds。只把本批逐通文件放入输入目录。ingest 只读取当前层 *.json，生成 inventory.json、calls.json 和 report.json。空通话只计入 inventory，空白消息由原流程记录到 excluded-messages.json。缺字段、重号、损坏 JSON 要修复来源或登记隔离后再跑，不能悄悄删掉。已有标准 conversations 数据直接复用。源文件与说话人标签不能凭顺序补造。
 
-按 [准备与聚类](clustering.md) 用bootstrap 与 cluster 对 batches/b01/calls.json 聚类。空档案无需送入编码。已有 analysis/<RUN>/clustering 时复用同批输出。可选 inventory 是本批 `[{"id":"demo","rows":3}]` 形式的清单，不使用时从所有命令删去该参数，届时只统计进入聚类的会话。
+按 [准备与聚类](clustering.md) 用 bootstrap 与 cluster 对 batches/b01/calls.json 聚类。空档案无需送入编码。已有 analysis/<RUN>/clustering 时复用同批输出。可选 inventory 是本批 `[{"id":"demo","rows":3}]` 形式的清单，不使用时从所有命令删去该参数，届时只统计进入聚类的会话。
 
 ## 2. 扫描全部发言
 
@@ -34,10 +34,16 @@ python3 "$TOOL" --project "$PROJECT" --scope "$SCOPE" --output analysis/$RUN/sca
 
 1. 将用户确认、最新有效文件、版本变更和旧录音分开，按活动批次与适用条件比对。每条 rules 项含唯一 id、source（文件位置和版本）、fact、status。现行用 current，过期用 historical，矛盾或未核实用 uncertain。可设 flag_regex，专门匹配本批禁止沿用的断言，如旧品名、错误时限。所有此类表达均退出执行候选，避免把含义宽泛的词当禁词。语义冲突、话术中附带承诺、称呼和权限由助手逐条核对。
 2. 沿客户问题 → 坐席做了什么 → 客户下一步反馈 → 后续处理提取动作。先看真实应对是否答到了问题。区分已申请和已完成、第一次提问与复问。相同措辞在不同场景可分别引用，只有触发条件、动作目标与完成证据一致时才合并。保留拒绝、等待、恢复、失败出口。只有证据时才写实际结果，推荐路径写成判断建议。
-3. 同一动作先按情境适合程度、现行规则和表达质量比较。业务文档仅录入明确的完整话术，documents 项为 id、text、source、verified。由助手逐字核实、标明页码或单元格后才设 verified 为 true，不能把处理意见拼成口播。转写引用只填原始销售 sid，由脚本回取整条。核对同一话轮是否被切成多段；不能独立成立、混合角色、涉及旧产品或私人信息则排除或待核，不拼接。
+3. 按[话轮召回与质量复核](turn-review.md)检查 turn-windows.jsonl 与 usage.json。将文档中的完整表达与规则要求分开，逐条确认原文和出处。
 4. 从 scan01/review-template.json 复制到同一项目下的独立 review01.json，保留批次、来源、配置和清单指纹。参照[审阅示例](../assets/branch-review.example.json)填写 branches。示例中的演示数据与标识必须整体换成本项目证据。若重新扫描配置，核对变更后再生成对应审阅，禁止直接修改指纹冒充同批。
 5. 每个分支写 id、sheet、scene、action、reason、status、rules 和 evidence。规则为规则 ID 数组，evidence 为原始 SID 数组。至少有一项依据。只有明确现行规则才能作为 live。internal 只做内部操作，gap 列缺少的原话和原因，review 放旧口径或待核回应，不能作为执行话术。next 中按不同客户反馈写 when、to，目标是分支 ID 或 END、WAIT、RESUME。等待和恢复必须在说明里写明具体恢复点。不能把待核项当可执行步骤。
-6. 候选含 sid 或 doc 二选一、when（适合什么状态）、fit 和 clarity（1–5 整数）。5 表示准确覆盖或表达清楚，3 表示仅在指定子情境有效，1 表示不合适。fit 为 1 自动排除。其他不适用情况写 reject 和具体原因，不靠打低分排除。易误判的短句、长段等须读完整上下文，checked 写核准依据。排序首先看 fit，同分时业务原文优先，再看 clarity，最后按审阅顺序。去除同动作下仅空格标点不同的重复，最多三条。少于三条要写 shortfall。全被排除的动作自动转 gap，不以新句填充。
+6. 先保留空 candidates 运行 recall，逐动作复核检索结果，再依照[评分说明](turn-review.md)写候选和排除依据。使用原始 SID、业务文件位置和完整连续话轮。没有足够合格候选时说明原因。
+
+```sh
+python3 "$TOOL" --project "$PROJECT" --scope "$SCOPE" --output analysis/$RUN/recall01 recall \
+  --run-id "$RUN" --config config/b01-audit.json --inventory batches/b01/inventory.json \
+  --review analysis/$RUN/review01.json
+```
 
 ## 4. 校验与交付
 

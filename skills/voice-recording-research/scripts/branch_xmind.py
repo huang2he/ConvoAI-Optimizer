@@ -143,7 +143,41 @@ def export_map(path, title, branches, report):
                         c["text"],
                     )
                     attach(option, line, node("来源  " + wrap(c["source"])))
+                    if state == "live":
+                        att = {
+                            "positive": "积极",
+                            "neutral": "中性",
+                            "engaged": "继续了解",
+                        }[c["attitude"]]
+                        result = {
+                            "done": "已完成",
+                            "partial": "部分完成",
+                            "blocked": "受阻",
+                            "unknown": "未确认",
+                        }[c["completion"]]
+                        info = f"回应{att} · 动作{result} · {c['score']:g} 分"
+                        attach(
+                            option,
+                            node(
+                                info,
+                                "action",
+                                c["rationale"]
+                                + "\n回应 "
+                                + "、".join(c["feedback_sids"])
+                                + "\n同文出现于 "
+                                + str(c["usage_calls"])
+                                + " 通",
+                            ),
+                        )
                     attach(action, option)
+                for c in b.get("pending_documents", []):
+                    pending = node("业务原句 · 待实测，未评分", "warn")
+                    attach(
+                        pending,
+                        node(wrap(c["text"]), "source", c["text"]),
+                        node(wrap(c["source"])),
+                    )
+                    attach(action, pending)
                 if state != "live" or len(b["choices"]) < 3:
                     attach(
                         action, node(wrap(b.get("shortfall") or b["reason"]), "warn")
